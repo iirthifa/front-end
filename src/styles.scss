@@ -115,6 +115,22 @@ a:hover {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+.ng-select .ng-select-container {
+  min-height: 46px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container,
+.ng-select.ng-select-opened > .ng-select-container {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.ng-dropdown-panel {
+  z-index: 1060;
+}
+
 .form-label {
   font-size: 0.82rem;
   font-weight: 600;
@@ -223,6 +239,76 @@ a:hover {
   border-radius: 16px;
   overflow: hidden;
   box-shadow: var(--shadow-soft);
+}
+
+.employee-form-window .modal-dialog {
+  max-width: 1080px;
+  height: calc(100vh - 3rem);
+  margin: 1.5rem auto;
+}
+
+.employee-form-window .modal-content {
+  height: 100%;
+  max-height: 100%;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.employee-form-window .modal-content > form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.employee-form-window .modal-header,
+.employee-form-window .modal-footer {
+  flex: 0 0 auto;
+}
+
+.employee-form-window .modal-body {
+  overflow-y: auto;
+  flex: 1 1 auto;
+  min-height: 0;
+  background: #fff;
+}
+
+.employee-form-window .form-block {
+  margin-bottom: 1.1rem;
+}
+
+.employee-form-window .section-title {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.3rem;
+  margin: 0 0 0.65rem;
+}
+
+.employee-form-window .form-label {
+  font-size: 0.75rem;
+  margin-bottom: 0.15rem;
+}
+
+.employee-form-window .form-control,
+.employee-form-window textarea.form-control {
+  border-radius: 4px;
+  min-height: 34px;
+  padding: 0.35rem 0.6rem;
+}
+
+.employee-form-window .ng-select .ng-select-container {
+  min-height: 34px;
+  border-radius: 4px;
+}
+
+.employee-form-window .row.g-3 {
+  --bs-gutter-y: 0.5rem;
 }
 
 .modal-header {

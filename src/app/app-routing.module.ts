@@ -11,6 +11,8 @@ import { ForbiddenComponent } from './component/forbidden/forbidden.component';
 import { AuthGuard } from './component/auth/auth.guard';
 import { PrivilegeComponent } from './component/privilege/privilege.component';
 import { QualificationComponent } from './component/qualification/qualification.component';
+import { EmployeePersonalComponent } from './component/employee-personal/employee-personal.component';
+import { EmployeeOfficialComponent } from './component/employee-official/employee-official.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -25,6 +27,8 @@ const routes: Routes = [
   { path: 'qualification', component: QualificationComponent, canActivate: [AuthGuard] },
   { path: 'class', component: ClassComponent, canActivate: [AuthGuard] },
   { path: 'privilege', component: PrivilegeComponent, canActivate: [AuthGuard] },
+  { path: 'employee-personal', component: EmployeePersonalComponent, canActivate: [AuthGuard] },
+  { path: 'employee-official', component: EmployeeOfficialComponent, canActivate: [AuthGuard] },
 
   { path: '**', redirectTo: 'login' }
 ];

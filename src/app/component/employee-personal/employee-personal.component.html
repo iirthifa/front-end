@@ -1,0 +1,424 @@
+<ng-template #personalFormModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">Employee Personal</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+
+  <form (ngSubmit)="SaveEmployee()">
+    <div class="modal-body">
+    <div class="form-block">
+      <h2 class="section-title">Identity</h2>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label" for="eeid">Employee No</label>
+          <input id="eeid" class="form-control" name="eeid" [ngModel]="employeeObj.eeid" placeholder="Auto generated" disabled>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="empRef">Employee Ref</label>
+          <input id="empRef" class="form-control" name="empRef" [(ngModel)]="employeeObj.empRef">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="empProxId">Proximity Id</label>
+          <input id="empProxId" class="form-control" name="empProxId" [(ngModel)]="employeeObj.empProxId">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="imageName">Image Name</label>
+          <input id="imageName" class="form-control" name="imageName" [(ngModel)]="employeeObj.imageName">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Title</label>
+          <ng-select [items]="titles" bindLabel="name" bindValue="id" name="title" [(ngModel)]="employeeObj.title"
+                     appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="firstName">First Name</label>
+          <input id="firstName" class="form-control" name="firstName" [(ngModel)]="employeeObj.firstName" required>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="surname">Surname</label>
+          <input id="surname" class="form-control" name="surname" [(ngModel)]="employeeObj.surname">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="callName">Call Name</label>
+          <input id="callName" class="form-control" name="callName" [(ngModel)]="employeeObj.callName">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="nameWithInitials">Name with Initials</label>
+          <input id="nameWithInitials" class="form-control" name="nameWithInitials" [(ngModel)]="employeeObj.nameWithInitials">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="fullName">Full Name</label>
+          <input id="fullName" class="form-control" name="fullName" [(ngModel)]="employeeObj.fullName">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="nic">NIC</label>
+          <input id="nic" class="form-control" name="nic" [(ngModel)]="employeeObj.nic">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="tin">TIN</label>
+          <input id="tin" class="form-control" name="tin" [(ngModel)]="employeeObj.tin">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="dob">Date of Birth</label>
+          <input id="dob" type="date" class="form-control" name="dob" [(ngModel)]="employeeObj.dob">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <h2 class="section-title">Contact</h2>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label" for="phone1">Phone 1</label>
+          <input id="phone1" class="form-control" name="phone1" [(ngModel)]="employeeObj.phone1">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="phone2">Phone 2</label>
+          <input id="phone2" class="form-control" name="phone2" [(ngModel)]="employeeObj.phone2">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="personalEmail">Personal Email</label>
+          <input id="personalEmail" type="email" class="form-control" name="personalEmail" [(ngModel)]="employeeObj.personalEmail">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="companyEmail">Company Email</label>
+          <input id="companyEmail" type="email" class="form-control" name="companyEmail" [(ngModel)]="employeeObj.companyEmail">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="companyPhone">Company Phone</label>
+          <input id="companyPhone" class="form-control" name="companyPhone" [(ngModel)]="employeeObj.companyPhone">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="emergencyContact">Emergency Contact</label>
+          <input id="emergencyContact" class="form-control" name="emergencyContact" [(ngModel)]="employeeObj.emergencyContact">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="emergencyContactNumber">Emergency Number</label>
+          <input id="emergencyContactNumber" class="form-control" name="emergencyContactNumber" [(ngModel)]="employeeObj.emergencyContactNumber">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <h2 class="section-title">Personal</h2>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Gender</label>
+          <ng-select [items]="genders" bindLabel="name" bindValue="id" name="gender" [(ngModel)]="employeeObj.gender"
+                     appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Blood Group</label>
+          <ng-select [items]="bloodGroups" bindLabel="name" bindValue="id" name="bloodGroup" [(ngModel)]="employeeObj.bloodGroup"
+                     appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Nationality</label>
+          <ng-select [items]="nationalities" bindLabel="name" bindValue="id" name="nationalitySerialId"
+                     [(ngModel)]="employeeObj.nationalitySerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Ethnicity</label>
+          <ng-select [items]="ethnicities" bindLabel="name" bindValue="id" name="ethnicitySerialId"
+                     [(ngModel)]="employeeObj.ethnicitySerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Religion</label>
+          <ng-select [items]="religions" bindLabel="name" bindValue="id" name="religionSerialId"
+                     [(ngModel)]="employeeObj.religionSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Marital Status</label>
+          <ng-select [items]="maritalStatuses" bindLabel="name" bindValue="id" name="maritalStatus"
+                     [(ngModel)]="employeeObj.maritalStatus" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="childrenCount">Children Count</label>
+          <input id="childrenCount" type="number" min="0" class="form-control" name="childrenCount" [(ngModel)]="employeeObj.childrenCount">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <h2 class="section-title">Permanent Address</h2>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="permaAddress1">Address 1</label>
+          <textarea id="permaAddress1" class="form-control" name="permaAddress1" rows="2" [(ngModel)]="employeeObj.permaAddress1"></textarea>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="permaAddress2">Address 2</label>
+          <textarea id="permaAddress2" class="form-control" name="permaAddress2" rows="2" [(ngModel)]="employeeObj.permaAddress2"></textarea>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="permaAddress3">Address 3</label>
+          <textarea id="permaAddress3" class="form-control" name="permaAddress3" rows="2" [(ngModel)]="employeeObj.permaAddress3"></textarea>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">District</label>
+          <ng-select [items]="districts" bindLabel="name" bindValue="id" name="districtSerialId"
+                     [(ngModel)]="employeeObj.districtSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Divisional Secretariat</label>
+          <ng-select [items]="divSections" bindLabel="name" bindValue="id" name="divSectSerialId"
+                     [(ngModel)]="employeeObj.divSectSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Grama Niladhari</label>
+          <ng-select [items]="gnds" bindLabel="name" bindValue="id" name="gndSerialId"
+                     [(ngModel)]="employeeObj.gndSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Police Station</label>
+          <ng-select [items]="policeStations" bindLabel="name" bindValue="id" name="policeStationSerialId"
+                     [(ngModel)]="employeeObj.policeStationSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="electorateResidence">Electorate</label>
+          <input id="electorateResidence" class="form-control" name="electorateResidence" [(ngModel)]="employeeObj.electorateResidence">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Polling Center</label>
+          <ng-select [items]="pollingCenters" bindLabel="name" bindValue="id" name="pollingSerialId"
+                     [(ngModel)]="employeeObj.pollingSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="distanceToPollingCenter">Distance to Polling Center</label>
+          <input id="distanceToPollingCenter" type="number" step="0.01" class="form-control" name="distanceToPollingCenter" [(ngModel)]="employeeObj.distanceToPollingCenter">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="permaMoh">MOH</label>
+          <input id="permaMoh" class="form-control" name="permaMoh" [(ngModel)]="employeeObj.permaMoh">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <h2 class="section-title">Current Address</h2>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="currAddress1">Address 1</label>
+          <textarea id="currAddress1" class="form-control" name="currAddress1" rows="2" [(ngModel)]="employeeObj.currAddress1"></textarea>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="currAddress2">Address 2</label>
+          <textarea id="currAddress2" class="form-control" name="currAddress2" rows="2" [(ngModel)]="employeeObj.currAddress2"></textarea>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="currAddress3">Address 3</label>
+          <textarea id="currAddress3" class="form-control" name="currAddress3" rows="2" [(ngModel)]="employeeObj.currAddress3"></textarea>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">District</label>
+          <ng-select [items]="districts" bindLabel="name" bindValue="id" name="currDistrictSerialId"
+                     [(ngModel)]="employeeObj.currDistrictSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Divisional Secretariat</label>
+          <ng-select [items]="divSections" bindLabel="name" bindValue="id" name="currDivSectSerialId"
+                     [(ngModel)]="employeeObj.currDivSectSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Grama Niladhari</label>
+          <ng-select [items]="gnds" bindLabel="name" bindValue="id" name="currGndSerialId"
+                     [(ngModel)]="employeeObj.currGndSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Police Station</label>
+          <ng-select [items]="policeStations" bindLabel="name" bindValue="id" name="currPoliceStationSerialId"
+                     [(ngModel)]="employeeObj.currPoliceStationSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="currMoh">MOH</label>
+          <input id="currMoh" class="form-control" name="currMoh" [(ngModel)]="employeeObj.currMoh">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Transport Route</label>
+          <ng-select [items]="transportRoutes" bindLabel="name" bindValue="id" name="transportRouteSerialId"
+                     [(ngModel)]="employeeObj.transportRouteSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <h2 class="section-title">Parents</h2>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label" for="fartherName">Father Name</label>
+          <input id="fartherName" class="form-control" name="fartherName" [(ngModel)]="employeeObj.fartherName">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="fatherNic">Father NIC</label>
+          <input id="fatherNic" class="form-control" name="fatherNic" [(ngModel)]="employeeObj.fatherNic">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="fatherContactNo">Father Contact</label>
+          <input id="fatherContactNo" class="form-control" name="fatherContactNo" [(ngModel)]="employeeObj.fatherContactNo">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Father Status</label>
+          <ng-select [items]="parentStatuses" bindLabel="name" bindValue="id" name="fatherStatus"
+                     [(ngModel)]="employeeObj.fatherStatus" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="motherName">Mother Name</label>
+          <input id="motherName" class="form-control" name="motherName" [(ngModel)]="employeeObj.motherName">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="motherNic">Mother NIC</label>
+          <input id="motherNic" class="form-control" name="motherNic" [(ngModel)]="employeeObj.motherNic">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="motherContactNo">Mother Contact</label>
+          <input id="motherContactNo" class="form-control" name="motherContactNo" [(ngModel)]="employeeObj.motherContactNo">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Mother Status</label>
+          <ng-select [items]="parentStatuses" bindLabel="name" bindValue="id" name="motherStatus"
+                     [(ngModel)]="employeeObj.motherStatus" appendTo="body"></ng-select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <h2 class="section-title">Nominee 1</h2>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="nominee1Name">Name</label>
+          <input id="nominee1Name" class="form-control" name="nominee1Name" [(ngModel)]="employeeObj.nominee1Name">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="nominee1Nic">NIC</label>
+          <input id="nominee1Nic" class="form-control" name="nominee1Nic" [(ngModel)]="employeeObj.nominee1Nic">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" for="nominee1Contact1">Contact 1</label>
+          <input id="nominee1Contact1" class="form-control" name="nominee1Contact1" [(ngModel)]="employeeObj.nominee1Contact1">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" for="nominee1Contact2">Contact 2</label>
+          <input id="nominee1Contact2" class="form-control" name="nominee1Contact2" [(ngModel)]="employeeObj.nominee1Contact2">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="nominee1Address1">Address 1</label>
+          <textarea id="nominee1Address1" class="form-control" name="nominee1Address1" rows="2" [(ngModel)]="employeeObj.nominee1Address1"></textarea>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="nominee1Address2">Address 2</label>
+          <textarea id="nominee1Address2" class="form-control" name="nominee1Address2" rows="2" [(ngModel)]="employeeObj.nominee1Address2"></textarea>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="nominee1Address3">Address 3</label>
+          <textarea id="nominee1Address3" class="form-control" name="nominee1Address3" rows="2" [(ngModel)]="employeeObj.nominee1Address3"></textarea>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="nominee1Remarks">Remarks</label>
+          <textarea id="nominee1Remarks" class="form-control" name="nominee1Remarks" rows="2" [(ngModel)]="employeeObj.nominee1Remarks"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <h2 class="section-title">Nominee 2</h2>
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="nominee2Name">Name</label>
+          <input id="nominee2Name" class="form-control" name="nominee2Name" [(ngModel)]="employeeObj.nominee2Name">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="nominee2Nic">NIC</label>
+          <input id="nominee2Nic" class="form-control" name="nominee2Nic" [(ngModel)]="employeeObj.nominee2Nic">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" for="nominee2Contact1">Contact 1</label>
+          <input id="nominee2Contact1" class="form-control" name="nominee2Contact1" [(ngModel)]="employeeObj.nominee2Contact1">
+        </div>
+        <div class="col-md-2">
+          <label class="form-label" for="nominee2Contact2">Contact 2</label>
+          <input id="nominee2Contact2" class="form-control" name="nominee2Contact2" [(ngModel)]="employeeObj.nominee2Contact2">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="nominee2Address1">Address 1</label>
+          <textarea id="nominee2Address1" class="form-control" name="nominee2Address1" rows="2" [(ngModel)]="employeeObj.nominee2Address1"></textarea>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="nominee2Address2">Address 2</label>
+          <textarea id="nominee2Address2" class="form-control" name="nominee2Address2" rows="2" [(ngModel)]="employeeObj.nominee2Address2"></textarea>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="nominee2Address3">Address 3</label>
+          <textarea id="nominee2Address3" class="form-control" name="nominee2Address3" rows="2" [(ngModel)]="employeeObj.nominee2Address3"></textarea>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="nominee2Remarks">Remarks</label>
+          <textarea id="nominee2Remarks" class="form-control" name="nominee2Remarks" rows="2" [(ngModel)]="employeeObj.nominee2Remarks"></textarea>
+        </div>
+      </div>
+    </div>
+
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-ink" (click)="modal.dismiss()">Cancel</button>
+      <button type="submit" class="btn btn-accent">{{ isEditEmployee == false ? "Save" : "Update" }}</button>
+    </div>
+  </form>
+</ng-template>
+
+<div class="page-shell">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+    <div>
+      <h1 class="page-title">Employee Personal</h1>
+    </div>
+    <button type="button" class="btn btn-accent add-btn" (click)="openAddModal()" title="Add employee">
+      <i class="bi bi-plus-lg"></i>
+    </button>
+  </div>
+
+  <div class="panel p-3">
+    <div class="row g-3 align-items-end mb-3">
+      <div class="col-md-5">
+        <label class="form-label">Search</label>
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="Search by number, name, NIC or phone"
+                 [(ngModel)]="searchText" name="searchText">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Employee No</th>
+            <th>Name</th>
+            <th>NIC</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of filteredEmployees">
+            <td>{{ row.eeid }}</td>
+            <td class="fw-semibold">{{ displayName(row) }}</td>
+            <td>{{ row.nic }}</td>
+            <td>{{ row.phone1 }}</td>
+            <td>{{ row.personalEmail }}</td>
+            <td class="text-end">
+              <button type="button" class="btn btn-outline-ink btn-sm me-1" title="Edit" (click)="GetEmployeeById(row.id)">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+              <button type="button" class="btn btn-ghost-danger btn-sm" title="Delete" (click)="DeleteById(row.id)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="!filteredEmployees.length">
+            <td colspan="6" class="text-center text-muted py-4">No records.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

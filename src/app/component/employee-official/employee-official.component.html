@@ -1,0 +1,290 @@
+<ng-template #officialFormModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">Employee Official</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+
+  <form (ngSubmit)="SaveOfficial()">
+    <div class="modal-body">
+    <div class="form-block">
+      <h2 class="section-title">Employee</h2>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Employee No</label>
+          <input class="form-control" [value]="officialObj.eeid || ''" disabled>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label">Name</label>
+          <input class="form-control" [value]="officialObj.fullName || officialObj.firstName || ''" disabled>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <h2 class="section-title">Appointment</h2>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label" for="doj">Date of Join</label>
+          <input id="doj" type="date" class="form-control" name="doj" [(ngModel)]="officialObj.doj">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="doc">Date of Confirmation</label>
+          <input id="doc" type="date" class="form-control" name="doc" [(ngModel)]="officialObj.doc">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Confirmation Status</label>
+          <ng-select [items]="confirmationStatuses" bindLabel="name" bindValue="id" name="confirmationStatus"
+                     [(ngModel)]="officialObj.confirmationStatus" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="grade">Grade</label>
+          <input id="grade" class="form-control" name="grade" [(ngModel)]="officialObj.grade">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Scheme</label>
+          <ng-select [items]="schemes" bindLabel="name" bindValue="name" name="scheme" [addTag]="addScheme"
+                     [(ngModel)]="officialObj.scheme" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="companyPhone2">Company Phone 2</label>
+          <input id="companyPhone2" class="form-control" name="companyPhone2" [(ngModel)]="officialObj.companyPhone2">
+        </div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <h2 class="section-title">Placement</h2>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Department</label>
+          <ng-select [items]="departments" bindLabel="deptName" bindValue="id" name="deptSerialId"
+                     [(ngModel)]="officialObj.deptSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Section</label>
+          <ng-select [items]="sections" bindLabel="name" bindValue="id" name="sectSerialId"
+                     [(ngModel)]="officialObj.sectSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Designation</label>
+          <ng-select [items]="designations" bindLabel="designationName" bindValue="id" name="desigSerialId"
+                     [(ngModel)]="officialObj.desigSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Job Type</label>
+          <ng-select [items]="jobTypes" bindLabel="name" bindValue="id" name="jtSerialId"
+                     [(ngModel)]="officialObj.jtSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Building</label>
+          <ng-select [items]="buildings" bindLabel="name" bindValue="id" name="buildingSerialId"
+                     [(ngModel)]="officialObj.buildingSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Floor</label>
+          <ng-select [items]="floors" bindLabel="name" bindValue="id" name="floorSerialId"
+                     [(ngModel)]="officialObj.floorSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Line</label>
+          <ng-select [items]="lines" bindLabel="name" bindValue="id" name="lineSerialId"
+                     [(ngModel)]="officialObj.lineSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Shift</label>
+          <ng-select [items]="shifts" bindLabel="shiftName" bindValue="id" name="shiftSerialId"
+                     [(ngModel)]="officialObj.shiftSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <h2 class="section-title">Salary and Overtime</h2>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label" for="basicSalary">Basic Salary</label>
+          <input id="basicSalary" type="number" step="0.01" class="form-control" name="basicSalary" [(ngModel)]="officialObj.basicSalary">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="allowedOtHrs">Allowed OT Hours</label>
+          <input id="allowedOtHrs" type="number" step="0.01" class="form-control" name="allowedOtHrs" [(ngModel)]="officialObj.allowedOtHrs">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="attendanceBonus">Attendance Bonus</label>
+          <input id="attendanceBonus" type="number" step="0.01" class="form-control" name="attendanceBonus" [(ngModel)]="officialObj.attendanceBonus">
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="preOtAllowed" name="preOtAllowed" [(ngModel)]="officialObj.preOtAllowed">
+            <label class="form-check-label" for="preOtAllowed">Pre OT allowed</label>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="postOtAllowed" name="postOtAllowed" [(ngModel)]="officialObj.postOtAllowed">
+            <label class="form-check-label" for="postOtAllowed">Post OT allowed</label>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="lateDeduct" name="lateDeduct" [(ngModel)]="officialObj.lateDeduct">
+            <label class="form-check-label" for="lateDeduct">Late deduct</label>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="attendanceBonusAllowed" name="attendanceBonusAllowed" [(ngModel)]="officialObj.attendanceBonusAllowed">
+            <label class="form-check-label" for="attendanceBonusAllowed">Attendance bonus allowed</label>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="addAttendance" name="addAttendance" [(ngModel)]="officialObj.addAttendance">
+            <label class="form-check-label" for="addAttendance">Add attendance</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <h2 class="section-title">EPF and Bank</h2>
+      <div class="row g-3">
+        <div class="col-md-3 d-flex align-items-end">
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="epfEntitled" name="epfEntitled" [(ngModel)]="officialObj.epfEntitled">
+            <label class="form-check-label" for="epfEntitled">EPF entitled</label>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="epfNumber">EPF Number</label>
+          <input id="epfNumber" class="form-control" name="epfNumber" [(ngModel)]="officialObj.epfNumber">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="etfNumber">ETF Number</label>
+          <input id="etfNumber" class="form-control" name="etfNumber" [(ngModel)]="officialObj.etfNumber">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="bankAccNo">Bank Account No</label>
+          <input id="bankAccNo" class="form-control" name="bankAccNo" [(ngModel)]="officialObj.bankAccNo">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="bankCode">Bank Code</label>
+          <input id="bankCode" class="form-control" name="bankCode" [(ngModel)]="officialObj.bankCode">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Bank Branch</label>
+          <ng-select [items]="bankBranches" bindLabel="name" bindValue="id" name="bankBranchSerialId"
+                     [(ngModel)]="officialObj.bankBranchSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <h2 class="section-title">Separation</h2>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label" for="dot">Date of Termination</label>
+          <input id="dot" type="date" class="form-control" name="dot" [(ngModel)]="officialObj.dot">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="lastWorkDate">Last Work Date</label>
+          <input id="lastWorkDate" type="date" class="form-control" name="lastWorkDate" [(ngModel)]="officialObj.lastWorkDate">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">Termination Type</label>
+          <ng-select [items]="terminationTypes" bindLabel="name" bindValue="id" name="terminationType"
+                     [(ngModel)]="officialObj.terminationType" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="serviceLtrIssued" name="serviceLtrIssued" [(ngModel)]="officialObj.serviceLtrIssued">
+            <label class="form-check-label" for="serviceLtrIssued">Service letter issued</label>
+          </div>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="terminationReason">Termination Reason</label>
+          <textarea id="terminationReason" class="form-control" name="terminationReason" rows="2" [(ngModel)]="officialObj.terminationReason"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-block">
+      <h2 class="section-title">Status</h2>
+      <div class="row g-3">
+        <div class="col-md-3">
+          <label class="form-label">Inactive Status</label>
+          <ng-select [items]="inactiveStatuses" bindLabel="name" bindValue="id" name="inactiveStatus"
+                     [(ngModel)]="officialObj.inactiveStatus" appendTo="body"></ng-select>
+        </div>
+        <div class="col-md-3 d-flex align-items-end">
+          <div class="form-check mb-2">
+            <input class="form-check-input" type="checkbox" id="active" name="active" [(ngModel)]="officialObj.active">
+            <label class="form-check-label" for="active">Active</label>
+          </div>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="notes">Notes</label>
+          <textarea id="notes" class="form-control" name="notes" rows="3" [(ngModel)]="officialObj.notes"></textarea>
+        </div>
+      </div>
+    </div>
+
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-ink" (click)="modal.dismiss()">Cancel</button>
+      <button type="submit" class="btn btn-accent">Save</button>
+    </div>
+  </form>
+</ng-template>
+
+<div class="page-shell">
+  <div class="mb-3">
+    <h1 class="page-title">Employee Official</h1>
+  </div>
+
+  <div class="panel p-3">
+    <div class="row g-3 align-items-end mb-3">
+      <div class="col-md-5">
+        <label class="form-label">Search</label>
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="Search by number or name"
+                 [(ngModel)]="searchText" name="officialSearchText">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Employee No</th>
+            <th>Name</th>
+            <th>Joined</th>
+            <th>Department</th>
+            <th>Designation</th>
+            <th>Shift</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of filteredEmployees">
+            <td>{{ row.eeid }}</td>
+            <td class="fw-semibold">{{ row.name }}</td>
+            <td>{{ row.doj }}</td>
+            <td>{{ lookupName(departments, row.deptSerialId, 'deptName') }}</td>
+            <td>{{ lookupName(designations, row.desigSerialId, 'designationName') }}</td>
+            <td>{{ lookupName(shifts, row.shiftSerialId, 'shiftName') }}</td>
+            <td class="text-end">
+              <button type="button" class="btn btn-outline-ink btn-sm" title="Edit" (click)="EditEmployee(row)">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="!filteredEmployees.length">
+            <td colspan="7" class="text-center text-muted py-4">No records.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -20,6 +20,9 @@ import { RegisterComponent } from './component/register/register.component';
 import { PrivilegeComponent } from './component/privilege/privilege.component';
 import { QualificationComponent } from './component/qualification/qualification.component';
 import { DepartmentComponent } from './component/department/department.component';
+import { EmployeePersonalComponent } from './component/employee-personal/employee-personal.component';
+import { EmployeeOfficialComponent } from './component/employee-official/employee-official.component';
+import { NgSelectModule } from '@ng-select/ng-select';
 
 
 @NgModule({
@@ -36,6 +39,8 @@ import { DepartmentComponent } from './component/department/department.component
     PrivilegeComponent,
     QualificationComponent,
     DepartmentComponent,
+    EmployeePersonalComponent,
+    EmployeeOfficialComponent,
   ],
   imports: [
     BrowserModule,
@@ -43,6 +48,7 @@ import { DepartmentComponent } from './component/department/department.component
     HttpClientModule,
     FormsModule,
     NgbModule,
+    NgSelectModule,
     RouterModule,
     ReactiveFormsModule
   ],
