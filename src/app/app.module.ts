@@ -22,6 +22,7 @@ import { QualificationComponent } from './component/qualification/qualification.
 import { DepartmentComponent } from './component/department/department.component';
 import { EmployeePersonalComponent } from './component/employee-personal/employee-personal.component';
 import { EmployeeOfficialComponent } from './component/employee-official/employee-official.component';
+import { CalendarComponent } from './component/calendar/calendar.component';
 import { NgSelectModule } from '@ng-select/ng-select';
 
 
@@ -41,6 +42,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
     DepartmentComponent,
     EmployeePersonalComponent,
     EmployeeOfficialComponent,
+    CalendarComponent,
   ],
   imports: [
     BrowserModule,
