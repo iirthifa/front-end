@@ -1,0 +1,100 @@
+<div class="page-shell">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+    <div>
+      <h1 class="page-title">Calendar</h1>
+    </div>
+    <button type="button" class="btn btn-accent add-btn" (click)="openAddModal()" title="Add holiday">
+      <i class="bi bi-plus-lg"></i>
+    </button>
+  </div>
+
+  <div class="panel p-3 mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-outline-ink btn-sm" (click)="previousMonth()">
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <div class="month-label">{{ monthLabel }}</div>
+        <button type="button" class="btn btn-outline-ink btn-sm" (click)="nextMonth()">
+          <i class="bi bi-chevron-right"></i>
+        </button>
+      </div>
+      <div class="legend">
+        <span><i class="swatch off"></i> Off day</span>
+        <span><i class="swatch public"></i> Public</span>
+        <span><i class="swatch company"></i> Company</span>
+        <span><i class="swatch special"></i> Special</span>
+      </div>
+    </div>
+
+    <div class="cal-head">
+      <div *ngFor="let day of weekDays">{{ day.name }}</div>
+    </div>
+    <div class="cal-grid">
+      <ng-container *ngFor="let week of weeks">
+        <button type="button" class="day" *ngFor="let date of week"
+                [class.off]="!isWorking(date)"
+                [class.out]="!inMonth(date)"
+                [class.today]="isToday(date)"
+                (click)="openAddModal(date)">
+          <span class="num">{{ date.getDate() }}</span>
+          <span class="tag" *ngFor="let holiday of holidaysOn(date)"
+                [class.PUBLIC]="!holiday.holidayType || holiday.holidayType === 'PUBLIC'"
+                [class.COMPANY]="holiday.holidayType === 'COMPANY'"
+                [class.SPECIAL]="holiday.holidayType === 'SPECIAL'"
+                (click)="openEditModal(holiday, $event)">
+            {{ holiday.holidayName }}
+          </span>
+        </button>
+      </ng-container>
+    </div>
+  </div>
+
+  <div class="panel p-3">
+    <h2 class="section-title">Working days</h2>
+    <div class="week-row">
+      <label class="week-day" *ngFor="let day of weekDays">
+        <input type="checkbox"
+               [checked]="workingDays[day.dayOfWeek - 1].isWorkingDay"
+               (change)="toggleWorking(day.dayOfWeek, $event)">
+        <span>{{ day.name }}</span>
+      </label>
+      <button type="button" class="btn btn-accent" (click)="SaveWeek()">Save</button>
+    </div>
+  </div>
+</div>
+
+<ng-template #holidayFormModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">{{ isEditHoliday ? 'Edit Holiday' : 'Holiday' }}</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+  <form (ngSubmit)="SaveHoliday()">
+    <div class="modal-body">
+      <div class="mb-3">
+        <label class="form-label" for="holidayDate">Date</label>
+        <input id="holidayDate" type="date" class="form-control" name="holidayDate"
+               [(ngModel)]="holidayObj.holidayDate" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="holidayName">Name</label>
+        <input id="holidayName" class="form-control" name="holidayName"
+               [(ngModel)]="holidayObj.holidayName" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Type</label>
+        <ng-select [items]="holidayTypes" bindLabel="name" bindValue="id" name="holidayType"
+                   [(ngModel)]="holidayObj.holidayType" [clearable]="false" appendTo="body"></ng-select>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="isPaid" name="isPaid" [(ngModel)]="holidayObj.isPaid">
+        <label class="form-check-label" for="isPaid">Paid holiday</label>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-ghost-danger me-auto" *ngIf="isEditHoliday" (click)="DeleteHoliday()">Delete</button>
+      <button type="button" class="btn btn-outline-ink" (click)="modal.dismiss()">Cancel</button>
+      <button type="submit" class="btn btn-accent">Save</button>
+    </div>
+  </form>
+</ng-template>
