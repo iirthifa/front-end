@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { DepartmentRepresentation } from '../services/api/module/department-representation';
 import { DepartmentService } from '../services/api/department/department.service';
 import { StatusService } from '../services/api/status/status.service';
-//import { EmployeeService } from '../services/api/employee/employee.service';
+import { EmployeeService } from '../services/api/employee/employee.service';
 import { FormBuilder } from '@angular/forms';
 import swal from 'sweetalert';
 import { AuthIds, PermissionHelperService } from '../services/permission-helper.service';
@@ -17,11 +17,13 @@ export class DepartmentComponent {
   departmentObj:DepartmentRepresentation = {};
   departments: Array<any> = [];
   allStatus:any;
+  allEmployee: any;
 
   type:string;
   statusValue:any;
+  headEmployeeValue:any;
   isEditDepartment:boolean=false;
-  dtDynamicVerticalScrollExample:any;
+  dtDynamicVerticalScrollExample:any; 
 
   canCreate = false;
   canUpdate = false;
@@ -30,6 +32,7 @@ export class DepartmentComponent {
   constructor(
     private departmentService:DepartmentService,
     private statusService:StatusService,
+    private employeeService:EmployeeService,
     private permissionHelper: PermissionHelperService,
     public fb:FormBuilder
   ){}
@@ -39,6 +42,7 @@ export class DepartmentComponent {
     this.canCreate = this.permissionHelper.has(AuthIds.DEPARTMENT_CREATE);
     this.canUpdate = this.permissionHelper.has(AuthIds.DEPARTMENT_UPDATE);
     this.canDelete = this.permissionHelper.has(AuthIds.DEPARTMENT_DELETE);
+    this.GetAllEmployee();
     this.GetAllStatus();
     this.GetAllDepartments();
 }
@@ -90,6 +94,9 @@ GetDepartmentById(ID:any){
   this.isEditDepartment = true;
   this.statusValue=allData.data.dataList[0].status.name;
   this.departmentObj.status = allData.data.dataList[0].status.id;
+  this.headEmployeeValue=allData.data.dataList[0].headEmployee.firstName;
+  this.headEmployeeValue=allData.data.dataList[0].headEmployee.lastName;
+  this.departmentObj.headEmployee = allData.data.dataList[0].headEmployee.id;
   
 })
 }
@@ -121,13 +128,25 @@ DeleteById(ID:any){
 
 GetAllStatus(){
   this.statusService.GetAllStatus().subscribe(allData=>{
-    this.allStatus = allData.data.dataList; 
+    this.allStatus = allData?.data.dataList; 
+    
+  })
+}
+
+GetAllEmployee(){
+  this.employeeService.GetAllEmployees().subscribe(allData=>{
+    this.allEmployee = allData.data.dataList; 
     
   })
 }
 
 onChangeStatus(E:any){
   this.departmentObj.status = E.target.value;
+  
+}
+
+onChangeHeadEmployee(E:any){
+  this.departmentObj.headEmployee = E.target.value;
   
 }
 

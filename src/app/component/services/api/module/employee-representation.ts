@@ -41,7 +41,7 @@ export interface EmployeeRepresentation {
   electorateResidence?: string;
   pollingSerialId?: number;
   distanceToPollingCenter?: number;
-  permaMoh?: string;
+  permaMohSerialId?: number;
   policeStationSerialId?: number;
   currAddress1?: string;
   currAddress2?: string;
@@ -49,7 +49,7 @@ export interface EmployeeRepresentation {
   currDistrictSerialId?: number;
   currDivSectSerialId?: number;
   currGndSerialId?: number;
-  currMoh?: string;
+  currMohSerialId?: number;
   currPoliceStationSerialId?: number;
   transportRouteSerialId?: number;
   fartherName?: string;

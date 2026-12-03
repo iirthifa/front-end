@@ -10,6 +10,7 @@ import {
 } from '../services/api/module/employee-representation';
 import { EmployeeService } from '../services/api/employee/employee.service';
 import swal from 'sweetalert';
+import { LookupService } from '../services/api/lookup/lookup.service';
 
 @Component({
   selector: 'app-employee-personal',
@@ -42,16 +43,102 @@ export class EmployeePersonalComponent {
   gnds: any[] = [];
   pollingCenters: any[] = [];
   policeStations: any[] = [];
+  mohs: any[] = [];
   transportRoutes: any[] = [];
 
   constructor(
     private employeeService: EmployeeService,
-    private modalService: NgbModal
+    private modalService: NgbModal,
+    private lookupService: LookupService
   ) {}
 
   ngOnInit(): void {
     this.isEditEmployee = false;
     this.GetAllEmployees();
+    this.loadNationalities();
+    this.loadDistricts();
+    this.loadDivisionalSecretriats();
+    this.loadGnDivisions();
+    this.loadPoliceStations();
+    this.loadPollingDivisions();
+    this.loadMohs();
+  }
+
+  loadNationalities(): void {
+    this.lookupService.getNationalities().subscribe({
+      next: (res) => {
+        this.nationalities = res.data.dataList;
+      },
+      error: (err) => {
+        console.error('Could not load nationalities', err);
+      }
+    });
+  }
+
+  loadDistricts(): void {
+    this.lookupService.getDistricts().subscribe({
+      next: (res) => {
+        this.districts = res.data.dataList;
+      },
+      error: (err) => {
+        console.error('Could not load districts', err);
+      }
+    });
+  }
+
+  loadDivisionalSecretriats(): void {
+    this.lookupService.getDivisionalSecretriats().subscribe({
+      next: (res) => {
+        this.divSections = res.data.dataList;
+      },
+      error: (err) => {
+        console.error('Could not load divisional secretriats', err);
+      }
+    });
+  }
+
+  loadGnDivisions(): void {
+    this.lookupService.getGnDivisions().subscribe({
+      next: (res) => {
+        this.gnds = res.data.dataList;
+      },
+      error: (err) => {
+        console.error('Could not load grama niladhari divisions', err);
+      }
+    });
+  }
+
+  loadPoliceStations(): void {
+    this.lookupService.getPoliceStations().subscribe({
+      next: (res) => {
+        this.policeStations = res.data.dataList;
+      },
+      error: (err) => {
+        console.error('Could not load police stations', err);
+      }
+    });
+  }
+
+  loadPollingDivisions(): void {
+    this.lookupService.getPollingDivisions().subscribe({
+      next: (res) => {
+        this.pollingCenters = res.data.dataList;
+      },
+      error: (err) => {
+        console.error('Could not load polling centers', err);
+      }
+    });
+  }
+
+  loadMohs(): void {
+    this.lookupService.getMohs().subscribe({
+      next: (res) => {
+        this.mohs = res.data.dataList;
+      },
+      error: (err) => {
+        console.error('Could not load mohs', err);
+      }
+    });
   }
 
   get filteredEmployees(): any[] {
@@ -93,7 +180,8 @@ export class EmployeePersonalComponent {
             ? "Employee personal details have been Adedd!"
             : "Employee personal details have been updated!", "success");
         },
-        error: () => {
+        error: (err) => {
+          console.error(err);
           swal("Failed", "Could not save employee personal details.", "error");
         }
       });
@@ -195,7 +283,7 @@ export class EmployeePersonalComponent {
       electorateResidence: e.electorateResidence,
       pollingSerialId: e.pollingSerialId,
       distanceToPollingCenter: e.distanceToPollingCenter,
-      permaMoh: e.permaMoh,
+      permaMohSerialId: e.permaMohSerialId,
       policeStationSerialId: e.policeStationSerialId,
       currAddress1: e.currAddress1,
       currAddress2: e.currAddress2,
@@ -203,7 +291,7 @@ export class EmployeePersonalComponent {
       currDistrictSerialId: e.currDistrictSerialId,
       currDivSectSerialId: e.currDivSectSerialId,
       currGndSerialId: e.currGndSerialId,
-      currMoh: e.currMoh,
+      currMohSerialId: e.currMohSerialId,
       currPoliceStationSerialId: e.currPoliceStationSerialId,
       transportRouteSerialId: e.transportRouteSerialId,
       fartherName: e.fartherName,

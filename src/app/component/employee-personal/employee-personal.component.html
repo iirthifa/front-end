@@ -114,7 +114,7 @@
         </div>
         <div class="col-md-3">
           <label class="form-label">Nationality</label>
-          <ng-select [items]="nationalities" bindLabel="name" bindValue="id" name="nationalitySerialId"
+          <ng-select [items]="nationalities" bindLabel="nationalityName" bindValue="nationality_serial_id" name="nationalitySerialId"
                      [(ngModel)]="employeeObj.nationalitySerialId" notFoundText="No data yet" appendTo="body"></ng-select>
         </div>
         <div class="col-md-3">
@@ -156,22 +156,22 @@
         </div>
         <div class="col-md-3">
           <label class="form-label">District</label>
-          <ng-select [items]="districts" bindLabel="name" bindValue="id" name="districtSerialId"
+          <ng-select [items]="districts" bindLabel="districtName" bindValue="district_serial_id" name="districtSerialId"
                      [(ngModel)]="employeeObj.districtSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
         </div>
         <div class="col-md-3">
           <label class="form-label">Divisional Secretariat</label>
-          <ng-select [items]="divSections" bindLabel="name" bindValue="id" name="divSectSerialId"
+          <ng-select [items]="divSections" bindLabel="divisionalSecretariatName" bindValue="dev_sect_serial_id" name="divSectSerialId"
                      [(ngModel)]="employeeObj.divSectSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
         </div>
         <div class="col-md-3">
           <label class="form-label">Grama Niladhari</label>
-          <ng-select [items]="gnds" bindLabel="name" bindValue="id" name="gndSerialId"
+          <ng-select [items]="gnds" bindLabel="gnDivision" bindValue="gnd_serial_id" name="gndSerialId"
                      [(ngModel)]="employeeObj.gndSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
         </div>
         <div class="col-md-3">
           <label class="form-label">Police Station</label>
-          <ng-select [items]="policeStations" bindLabel="name" bindValue="id" name="policeStationSerialId"
+          <ng-select [items]="policeStations" bindLabel="policeStationName" bindValue="police_station_serial_id" name="policeStationSerialId"
                      [(ngModel)]="employeeObj.policeStationSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
         </div>
         <div class="col-md-3">
@@ -180,7 +180,7 @@
         </div>
         <div class="col-md-3">
           <label class="form-label">Polling Center</label>
-          <ng-select [items]="pollingCenters" bindLabel="name" bindValue="id" name="pollingSerialId"
+          <ng-select [items]="pollingCenters" bindLabel="pollingDevisionName" bindValue="polling_serial_id" name="pollingSerialId"
                      [(ngModel)]="employeeObj.pollingSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
         </div>
         <div class="col-md-3">
@@ -188,8 +188,9 @@
           <input id="distanceToPollingCenter" type="number" step="0.01" class="form-control" name="distanceToPollingCenter" [(ngModel)]="employeeObj.distanceToPollingCenter">
         </div>
         <div class="col-md-3">
-          <label class="form-label" for="permaMoh">MOH</label>
-          <input id="permaMoh" class="form-control" name="permaMoh" [(ngModel)]="employeeObj.permaMoh">
+          <label class="form-label">MOH</label>
+          <ng-select [items]="mohs" bindLabel="mohName" bindValue="moh_serial_id" name="permaMohSerialId"
+                     [(ngModel)]="employeeObj.permaMohSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
         </div>
       </div>
     </div>
@@ -211,27 +212,28 @@
         </div>
         <div class="col-md-3">
           <label class="form-label">District</label>
-          <ng-select [items]="districts" bindLabel="name" bindValue="id" name="currDistrictSerialId"
+          <ng-select [items]="districts" bindLabel="districtName" bindValue="district_serial_id" name="currDistrictSerialId"
                      [(ngModel)]="employeeObj.currDistrictSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
         </div>
         <div class="col-md-3">
           <label class="form-label">Divisional Secretariat</label>
-          <ng-select [items]="divSections" bindLabel="name" bindValue="id" name="currDivSectSerialId"
-                     [(ngModel)]="employeeObj.currDivSectSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+          <ng-select [items]="divSections" bindLabel="divisionalSecretariatName" bindValue="dev_sect_serial_id" name="divSectSerialId"
+                     [(ngModel)]="employeeObj.divSectSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
         </div>
         <div class="col-md-3">
           <label class="form-label">Grama Niladhari</label>
-          <ng-select [items]="gnds" bindLabel="name" bindValue="id" name="currGndSerialId"
-                     [(ngModel)]="employeeObj.currGndSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+          <ng-select [items]="gnds" bindLabel="gnDivision" bindValue="gnd_serial_id" name="gndSerialId"
+                     [(ngModel)]="employeeObj.gndSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
         </div>
         <div class="col-md-3">
           <label class="form-label">Police Station</label>
-          <ng-select [items]="policeStations" bindLabel="name" bindValue="id" name="currPoliceStationSerialId"
-                     [(ngModel)]="employeeObj.currPoliceStationSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
+          <ng-select [items]="policeStations" bindLabel="policeStationName" bindValue="police_station_serial_id" name="policeStationSerialId"
+                     [(ngModel)]="employeeObj.policeStationSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
         </div>
         <div class="col-md-3">
-          <label class="form-label" for="currMoh">MOH</label>
-          <input id="currMoh" class="form-control" name="currMoh" [(ngModel)]="employeeObj.currMoh">
+          <label class="form-label">MOH</label>
+          <ng-select [items]="mohs" bindLabel="mohName" bindValue="moh_serial_id" name="currMohSerialId"
+                     [(ngModel)]="employeeObj.currMohSerialId" notFoundText="No data yet" appendTo="body"></ng-select>
         </div>
         <div class="col-md-3">
           <label class="form-label">Transport Route</label>

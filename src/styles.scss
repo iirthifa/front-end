@@ -128,8 +128,12 @@ a:hover {
 }
 
 .ng-dropdown-panel {
-  z-index: 1060;
+  z-index: 2000 !important;
 }
+
+/*.ng-dropdown-panel {
+  z-index: 1060;
+}*/
 
 .form-label {
   font-size: 0.82rem;
