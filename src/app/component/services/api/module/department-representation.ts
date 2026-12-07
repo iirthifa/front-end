@@ -1,21 +1,14 @@
-export interface StatusRepresentation {
-  id?: string | number;
+export interface NamedOption {
+  id?: number;
   name?: string;
 }
 
-export interface EmployeeRepresentation {
-    id?: string | number; 
-    firstName?: string; 
-    lastName?: string;
-}
-
 export interface DepartmentRepresentation {
-  id?: string | number;
+  dept_serial_id?: number;
   deptCode?: string;
   deptName?: string;
   description?: string;
-  /** Request: headEmployee id. Response: { id, firstName, lastName } */
-  headEmployee?: any; 
-  /** Request: status id. Response: { id, name } */
-  status?: any;
+  headEmployeeId?: number | null;
+  headEmployeeName?: string;
+  statusId?: number | null;
 }

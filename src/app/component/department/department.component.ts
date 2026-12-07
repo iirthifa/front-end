@@ -1,153 +1,158 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild } from '@angular/core';
+import { NgbModal, NgbModalRef } from '@ng-bootstrap/ng-bootstrap';
+import swal from 'sweetalert';
 import { DepartmentRepresentation } from '../services/api/module/department-representation';
 import { DepartmentService } from '../services/api/department/department.service';
-import { StatusService } from '../services/api/status/status.service';
-import { EmployeeService } from '../services/api/employee/employee.service';
-import { FormBuilder } from '@angular/forms';
-import swal from 'sweetalert';
-import { AuthIds, PermissionHelperService } from '../services/permission-helper.service';
+import { LookupService } from '../services/api/lookup/lookup.service';
 
 @Component({
   selector: 'app-department',
   templateUrl: './department.component.html',
   styleUrls: ['./department.component.scss']
 })
-export class DepartmentComponent {
+export class DepartmentComponent implements OnInit {
 
-  departmentObj:DepartmentRepresentation = {};
-  departments: Array<any> = [];
-  allStatus:any;
-  allEmployee: any;
+  @ViewChild('departmentFormModal') departmentFormModal!: TemplateRef<any>;
+  private modalRef?: NgbModalRef;
 
-  type:string;
-  statusValue:any;
-  headEmployeeValue:any;
-  isEditDepartment:boolean=false;
-  dtDynamicVerticalScrollExample:any; 
-
-  canCreate = false;
-  canUpdate = false;
-  canDelete = false;
+  departmentObj: DepartmentRepresentation = {};
+  departments: any[] = [];
+  employees: any[] = [];
+  statuses: any[] = [];
+  searchText = '';
+  isEditDepartment = false;
 
   constructor(
-    private departmentService:DepartmentService,
-    private statusService:StatusService,
-    private employeeService:EmployeeService,
-    private permissionHelper: PermissionHelperService,
-    public fb:FormBuilder
-  ){}
+    private departmentService: DepartmentService,
+    private modalService: NgbModal,
+    private lookupService: LookupService
+  ) {}
 
   ngOnInit(): void {
     this.isEditDepartment = false;
-    this.canCreate = this.permissionHelper.has(AuthIds.DEPARTMENT_CREATE);
-    this.canUpdate = this.permissionHelper.has(AuthIds.DEPARTMENT_UPDATE);
-    this.canDelete = this.permissionHelper.has(AuthIds.DEPARTMENT_DELETE);
-    this.GetAllEmployee();
-    this.GetAllStatus();
     this.GetAllDepartments();
-}
+    this.loadEmployees();
+    this.loadStatuses();
+  }
 
+  loadEmployees(): void {
+    this.lookupService.getEmployees().subscribe({
+      next: res => this.employees = res?.data?.dataList || [],
+      error: err => console.error('Could not load employees', err)
+    });
+  }
 
-SaveDepartment():void{
+  loadStatuses(): void {
+    this.lookupService.getDepartmentStatuses().subscribe({
+      next: res => this.statuses = res?.data?.dataList || [],
+      error: err => console.error('Could not load statuses', err)
+    });
+  }
 
-    this.type = this.isEditDepartment==false?'Add':'Update';
-    if(this.type=='Add'){
-      swal({
-        title: "Are you sure?",
-        text: "That you want to Add this details?",
-        icon: "warning",
-        dangerMode: true,
-      })
-      .then(willDelete => {
-        if (willDelete) {
-          this.departmentService.createDepartment(this.departmentObj,this.type)
-          .subscribe({
-            next:(result):void=>{
-              this.GetAllDepartments();  
-            }
-          });
-          swal("Sucessfull!", "Department has been Adedd!", "success");
-        }
-       
-      });
-    }else{
-      console.log(this.departmentObj);
-      
-      this.departmentService.createDepartment(this.departmentObj,this.type)
-          .subscribe({
-            next:(result):void=>{
-              this.GetAllDepartments();  
-            }
-          });
-      swal("Sucessfull!", "Department has been updated!", "success");
+  getStatusName(id?: number | null): string {
+    return this.statuses.find(s => s.id === id)?.name ?? '';
+  }
 
-  
+  get filteredDepartments(): any[] {
+    const q = (this.searchText || '').trim().toLowerCase();
+    if (!q) {
+      return this.departments;
     }
+    return this.departments.filter(row =>
+      String(row.deptCode || '').toLowerCase().includes(q) ||
+      String(row.deptName || '').toLowerCase().includes(q) ||
+      String(row.headEmployeeName || '').toLowerCase().includes(q)
+    );
+  }
 
-    
-}
+  openAddModal(): void {
+    this.ClearForm();
+    this.openModal();
+  }
 
-GetDepartmentById(ID:any){
-  this.departmentService.GetDepartmentsById(ID).subscribe(allData=>{ 
-  this.departmentObj = allData.data.dataList[0];
+  openEditModal(row: any): void {
+    this.departmentObj = { ...row };
+    this.isEditDepartment = true;
+    this.openModal();
+  }
 
-  this.isEditDepartment = true;
-  this.statusValue=allData.data.dataList[0].status.name;
-  this.departmentObj.status = allData.data.dataList[0].status.id;
-  this.headEmployeeValue=allData.data.dataList[0].headEmployee.firstName;
-  this.headEmployeeValue=allData.data.dataList[0].headEmployee.lastName;
-  this.departmentObj.headEmployee = allData.data.dataList[0].headEmployee.id;
-  
-})
-}
-
-GetAllDepartments(){
-  this.departmentService.GetAllDepartments().subscribe(allData=>{
-    this.departments = allData?.data?.dataList || [];
-  })
-}
-
-DeleteById(ID:any){
-
-    swal({
-      title: "Are you sure",
-      text: "That you want to Delete this Department?",
-      icon: "warning",
-      dangerMode: true,
-    })
-    .then(willDelete => {
-      if (willDelete) {
-        swal("Deleted!", "Department has been deleted!", "success");
-        this.departmentService.DeleteDepartmentById(ID).subscribe(allData=>{
-          this.GetAllDepartments();
-        })
+  SaveDepartment(): void {
+    const type = this.isEditDepartment ? 'Update' : 'Add';
+    this.departmentService.createDepartment(this.departmentPayload(), type).subscribe({
+      next: () => {
+        this.modalRef?.close();
+        this.GetAllDepartments();
+        this.ClearForm();
+        swal('Successful!',
+          type === 'Add' ? 'Department details have been added!' : 'Department details have been updated!',
+          'success');
+      },
+      error: err => {
+        console.error(err);
+        swal('Failed', err?.error?.message || 'Could not save department details.', 'error');
       }
     });
+  }
 
-}
+  GetDepartmentById(ID: any): void {
+    this.departmentService.GetDepartmentById(ID).subscribe(res => {
+      this.openEditModal(res.data.dataList[0]);
+    });
+  }
 
-GetAllStatus(){
-  this.statusService.GetAllStatus().subscribe(allData=>{
-    this.allStatus = allData?.data.dataList; 
-    
-  })
-}
+  GetAllDepartments(): void {
+    this.departmentService.GetAllDepartments().subscribe(res => {
+      this.departments = res?.data?.dataList || [];
+    });
+  }
 
-GetAllEmployee(){
-  this.employeeService.GetAllEmployees().subscribe(allData=>{
-    this.allEmployee = allData.data.dataList; 
-    
-  })
-}
+  DeleteById(ID: any): void {
+    swal({
+      title: 'Are you sure',
+      text: 'That you want to delete this department?',
+      icon: 'warning',
+      dangerMode: true,
+    }).then(willDelete => {
+      if (!willDelete) { return; }
+      this.departmentService.DeleteDepartmentById(ID).subscribe({
+        next: () => {
+          this.GetAllDepartments();
+          if (this.departmentObj.dept_serial_id == ID) {
+            this.ClearForm();
+          }
+          swal('Deleted!', 'Department has been deleted!', 'success');
+        },
+        error: err => swal('Failed', err?.error?.message || 'Could not delete this department.', 'error')
+      });
+    });
+  }
 
-onChangeStatus(E:any){
-  this.departmentObj.status = E.target.value;
-  
-}
+  ClearForm(): void {
+    this.departmentObj = {};
+    this.isEditDepartment = false;
+  }
 
-onChangeHeadEmployee(E:any){
-  this.departmentObj.headEmployee = E.target.value;
-  
-}
+  private openModal(): void {
+    this.modalRef = this.modalService.open(this.departmentFormModal, {
+      backdrop: 'static',
+      size: 'xl',
+      scrollable: true,
+      windowClass: 'department-form-window'
+    });
+  }
 
+  private departmentPayload(): DepartmentRepresentation {
+    const e = this.departmentObj;
+    const payload: DepartmentRepresentation = {
+      deptName: e.deptName,
+      deptCode: e.deptCode,
+      description: e.description,
+      headEmployeeId: e.headEmployeeId,
+      statusId: e.statusId
+    };
+    if (this.isEditDepartment) {
+      payload.dept_serial_id = e.dept_serial_id;
+    }
+    return payload;
+  }
 }
