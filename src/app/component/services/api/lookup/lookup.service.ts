@@ -34,4 +34,12 @@ export class LookupService {
   getMohs(): Observable<any> {
     return this.http.get<any[]>('http://localhost:8010/api/v1/moh');
   }
+
+  getEmployees(): Observable<any> {
+    return this.http.get<any[]>('http://localhost:8010/api/v1/employee');
+  }
+
+  getDepartmentStatuses(): Observable<any> {
+    return this.http.get<any[]>('http://localhost:8010/api/v1/department/status');
+  }
 }
