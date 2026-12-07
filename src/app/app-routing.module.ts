@@ -14,6 +14,7 @@ import { QualificationComponent } from './component/qualification/qualification.
 import { EmployeePersonalComponent } from './component/employee-personal/employee-personal.component';
 import { EmployeeOfficialComponent } from './component/employee-official/employee-official.component';
 import { DepartmentComponent } from './component/department/department.component';
+import { DesignationComponent } from './component/designation/designation.component';
 import { CalendarComponent } from './component/calendar/calendar.component';
 
 const routes: Routes = [
@@ -32,6 +33,7 @@ const routes: Routes = [
   { path: 'employee-personal', component: EmployeePersonalComponent, canActivate: [AuthGuard] },
   { path: 'employee-official', component: EmployeeOfficialComponent, canActivate: [AuthGuard] },
   { path: 'department', component: DepartmentComponent, canActivate: [AuthGuard] },
+  { path: 'designation', component: DesignationComponent, canActivate: [AuthGuard] },
   { path: 'calendar', component: CalendarComponent, canActivate: [AuthGuard] },
 
   { path: '**', redirectTo: 'login' }

@@ -1,0 +1,94 @@
+<ng-template #designationFormModal let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">Designation</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+
+  <form #desigForm="ngForm" (ngSubmit)="SaveDesignation()">
+    <div class="modal-body">
+      <div class="form-block">
+        <div class="row g-3">
+          <div class="col-md-3">
+            <label class="form-label" for="designationName">Designation Name</label>
+            <input id="designationName" class="form-control" name="designationName" required maxlength="100"
+              [(ngModel)]="designationObj.designationName">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label" for="gradeLevel">Grade Level</label>
+            <input id="gradeLevel" class="form-control" name="gradeLevel" type="number" required min="1" step="1"
+                [(ngModel)]="designationObj.gradeLevel">
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="description">Description</label>
+            <textarea id="description" class="form-control" name="description" rows="3" maxlength="255"
+              [(ngModel)]="designationObj.description"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-outline-ink" (click)="modal.dismiss()">Cancel</button>
+      <button type="submit" class="btn btn-accent" [disabled]="desigForm.invalid">
+        {{ isEditDesignation ? 'Update' : 'Save' }}
+      </button>
+    </div>
+  </form>
+</ng-template>
+
+<div class="page-shell">
+  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+    <div>
+      <h1 class="page-title">Designation</h1>
+    </div>
+    <button type="button" class="btn btn-accent add-btn" (click)="openAddModal()" title="Add designation">
+      <i class="bi bi-plus-lg"></i>
+    </button>
+  </div>
+
+  <div class="panel p-3">
+    <div class="row g-3 align-items-end mb-3">
+      <div class="col-md-5">
+        <label class="form-label">Search</label>
+        <div class="input-group">
+          <input type="text" class="form-control" placeholder="Search by name or grade level"
+            [(ngModel)]="searchText" name="searchText">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+        </div>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>Designation No</th>
+            <th>Name</th>
+            <th>Grade Level</th>
+            <th>Description</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let row of filteredDesignations">
+            <td>{{ row.desig_serial_id }}</td>
+            <td>{{ row.designationName }}</td>
+            <td>{{ row.gradeLevel }}</td>
+            <td>{{ row.description }}</td>
+            <td class="text-end">
+              <button type="button" class="btn btn-outline-ink btn-sm me-1" title="Edit"
+                (click)="GetDesignationById(row.desig_serial_id)">
+                <i class="bi bi-pencil-square"></i>
+              </button>
+              <button type="button" class="btn btn-ghost-danger btn-sm" title="Delete"
+                (click)="DeleteById(row.desig_serial_id)">
+                <i class="bi bi-trash"></i>
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="!filteredDesignations.length">
+            <td colspan="7" class="text-center text-muted py-4">No records.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
