@@ -24,6 +24,7 @@ import { EmployeePersonalComponent } from './component/employee-personal/employe
 import { EmployeeOfficialComponent } from './component/employee-official/employee-official.component';
 import { CalendarComponent } from './component/calendar/calendar.component';
 import { NgSelectModule } from '@ng-select/ng-select';
+import { DesignationComponent } from './component/designation/designation.component';
 
 
 @NgModule({
@@ -43,6 +44,7 @@ import { NgSelectModule } from '@ng-select/ng-select';
     EmployeePersonalComponent,
     EmployeeOfficialComponent,
     CalendarComponent,
+    DesignationComponent,
   ],
   imports: [
     BrowserModule,
